@@ -942,6 +942,394 @@ function loop(robot) {
 	}
 }</div>
 	</div>
+	`,
+
+
+/////////// LEVEL 11 /////////////////////////////////////////////////////////
+`
+<h1>Level 11: Loops</h1>
+
+<h2>Introduction to Loops</h2>
+Sometimes you need to repeat an action multiple times. Instead of writing the same code over and over, you can use a <b>loop</b>.
+<br><br>
+
+<h3>While Loop</h3>
+A <code>while</code> loop repeats as long as its condition is <code>true</code>:
+<div class="code">var count = 0;
+while (count < 5) {
+	console.log("Count is: " + count);
+	count = count + 1;
+}</div>
+
+<h3>For Loop</h3>
+A <code>for</code> loop is often better when you know how many times to repeat:
+<div class="code">for (var i = 0; i < 5; i = i + 1) {
+	console.log("Iteration: " + i);
+}</div>
+
+<h3>Breaking Out of Loops</h3>
+Use <code>break</code> to exit a loop early:
+<div class="code">for (var i = 0; i < 100; i = i + 1) {
+	if (i === 10) {
+		break;
+	}
+	console.log(i);
+}</div>
+
+<br><br>
+<h2>Your Challenge</h2>
+This level has a long corridor with 10 coins scattered throughout. Use a loop to collect them efficiently!
+<br><br>
+The robot can move and jump, but you need to write code that handles the repetition.
+<br><br>
+
+<br><br>
+<a id="showSolution" class="show-solution">Show Solution</a>
+<br><br>
+<div id="solution">
+<div class="code">function init(robot) {
+	robot.jumpNext = false;
+}
+
+function loop(robot) {
+	robot.action = {type: 'move', amount: 40};
+	if (robot.jumpNext) {
+		robot.action = {type: 'jump', amount: 10};
+	}
+	robot.jumpNext = !robot.jumpNext;
+}</div>
+</div>
+`,
+
+
+
+/////////// LEVEL 12 /////////////////////////////////////////////////////////
+`
+<h1>Level 12: Functions and Return Values</h1>
+
+<h2>Functions Revisited</h2>
+You've been using functions like <code>robot.info()</code> - but now let's create our own functions that return values.
+<br><br>
+
+<h3>Return Values</h3>
+Functions can send back a result using the <code>return</code> keyword:
+<div class="code">function add(a, b) {
+	return a + b;
+}
+
+function greet(name) {
+	return "Hello, " + name + "!";
+}
+
+console.log(add(5, 3));      // Output: 8
+console.log(greet("Robot")); // Output: Hello, Robot!</div>
+
+<h3>Math.random()</h3>
+This function generates random numbers - useful for AI decision making:
+<div class="code">// Returns a random number between 0 (inclusive) and 1 (exclusive)
+var random = Math.random();
+console.log(random);
+
+// Random integer between 1 and 10
+var diceRoll = Math.floor(Math.random() * 10) + 1;
+console.log(diceRoll);</div>
+
+<br><br>
+<h2>Your Challenge</h2>
+The coins are at different heights in this level. Use functions to organize your decision-making logic!
+<br><br>
+Try creating a function that decides whether to jump based on the robot's position.
+<br><br>
+
+<br><br>
+<a id="showSolution" class="show-solution">Show Solution</a>
+<br><br>
+<div id="solution">
+<div class="code">function shouldJump(x) {
+	// Jump at certain x positions
+	return x > 100 && x % 200 < 50;
+}
+
+function loop(robot) {
+	var x = robot.info().x;
+	if (shouldJump(x)) {
+		robot.action = {type: 'jump', amount: 10};
+	} else {
+		robot.action = {type: 'move', amount: 40};
+	}
+}</div>
+</div>
+`,
+
+
+
+/////////// LEVEL 13 /////////////////////////////////////////////////////////
+`
+<h1>Level 13: Objects and Dictionaries</h1>
+
+<h2>Objects as Data Containers</h2>
+Objects can store complex, structured data - not just actions!
+<br><br>
+
+<h3>Creating Objects</h3>
+<div class="code">var player = {
+	name: "Robot",
+	health: 100,
+	position: {x: 50, y: 180},
+	inventory: ['coin', 'battery', 'key']
+};
+
+console.log(player.name);           // "Robot"
+console.log(player.position.x);     // 50
+console.log(player.inventory[0]);    // "coin"</div>
+
+<h3>Modifying Objects</h3>
+<div class="code">player.health = player.health - 20;
+player.position.x = player.position.x + 40;
+player.inventory.push("gem");</div>
+
+<h3>Dictionaries / Maps</h3>
+Use objects as key-value stores:
+<div class="code">var scores = {
+	level1: 100,
+	level2: 250,
+	level3: 180
+};
+
+scores.level4 = 300;  // Add new entry
+console.log(scores["level2"]);  // 250</div>
+
+<br><br>
+<h2>Your Challenge</h2>
+This level has coins and batteries. Use an object to track the robot's state and make decisions based on it!
+<br><br>
+
+<br><br>
+<a id="showSolution" class="show-solution">Show Solution</a>
+<br><br>
+<div id="solution">
+<div class="code">function init(robot) {
+	robot.state = {
+		coinsCollected: 0,
+		lowEnergy: false,
+		lastX: 0
+	};
+}
+
+function loop(robot) {
+	var info = robot.info();
+	robot.state.lowEnergy = info.energy < 50;
+	
+	if (robot.state.lowEnergy) {
+		// Move carefully when low on energy
+		robot.action = {type: 'move', amount: 20};
+	} else {
+		// Normal speed
+		robot.action = {type: 'move', amount: 40};
+	}
+	
+	if (info.coins > robot.state.coinsCollected) {
+		robot.state.coinsCollected = info.coins;
+		robot.action = {type: 'jump', amount: 10};
+	}
+}</div>
+</div>
+`,
+
+
+
+/////////// LEVEL 14 /////////////////////////////////////////////////////////
+`
+<h1>Level 14: Array Methods</h1>
+
+<h2>Functional Programming with Arrays</h2>
+JavaScript provides powerful methods for transforming arrays: <code>map</code>, <code>filter</code>, and <code>reduce</code>.
+<br><br>
+
+<h3>map() - Transform Each Element</h3>
+<div class="code">var numbers = [1, 2, 3, 4, 5];
+var doubled = numbers.map(function(n) {
+	return n * 2;
+});
+console.log(doubled); // [2, 4, 6, 8, 10]
+
+// ES6 arrow syntax
+var tripled = numbers.map(n => n * 3);
+console.log(tripled); // [3, 6, 9, 12, 15]</div>
+
+<h3>filter() - Select Elements</h3>
+<div class="code">var numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+var evens = numbers.filter(function(n) {
+	return n % 2 === 0;
+});
+console.log(evens); // [2, 4, 6, 8, 10]
+
+// Arrow syntax
+var odds = numbers.filter(n => n % 2 !== 0);
+console.log(odds); // [1, 3, 5, 7, 9]</div>
+
+<h3>reduce() - Combine Elements</h3>
+<div class="code">var numbers = [1, 2, 3, 4, 5];
+var sum = numbers.reduce(function(total, n) {
+	return total + n;
+}, 0);
+console.log(sum); // 15
+
+// Arrow syntax
+var product = numbers.reduce((total, n) => total * n, 1);
+console.log(product); // 120</div>
+
+<br><br>
+<h2>Your Challenge</h2>
+There are spark strips blocking the path! Use array methods to process a list of dangerous positions and navigate safely.
+<br><br>
+
+<br><br>
+<a id="showSolution" class="show-solution">Show Solution</a>
+<br><br>
+<div id="solution">
+<div class="code">function init(robot) {
+	robot.dangerZones = [
+		{x: 200, width: 50},
+		{x: 400, width: 50},
+		{x: 600, width: 50}
+	];
+	robot.safeSpots = robot.dangerZones.map(function(zone) {
+		return zone.x + zone.width;
+	});
+}
+
+function loop(robot) {
+	var x = robot.info().x;
+	
+	// Check if we're approaching danger
+	var inDanger = robot.dangerZones.some(function(zone) {
+		return x >= zone.x && x < zone.x + zone.width;
+	});
+	
+	if (inDanger) {
+		robot.action = {type: 'jump', amount: 10};
+	} else {
+		robot.action = {type: 'move', amount: 40};
+	}
+}</div>
+</div>
+`,
+
+
+
+/////////// LEVEL 15 /////////////////////////////////////////////////////////
+`
+<h1>Level 15: Timing and State Machines</h1>
+
+<h2>State Machines</h2>
+A state machine manages the robot's behavior based on its current state and conditions.
+<br><br>
+
+<h3>State Pattern</h3>
+<div class="code">function loop(robot) {
+	switch (robot.state) {
+		case 'idle':
+			robot.action = {type: 'move', amount: 40};
+			if (robot.info().x > 100) {
+				robot.state = 'moving';
+			}
+			break;
+		case 'moving':
+			robot.action = {type: 'move', amount: 40};
+			if (robot.info().energy < 30) {
+				robot.state = 'retreating';
+			}
+			break;
+		case 'retreating':
+			robot.action = {type: 'move', amount: -40};
+			if (robot.info().energy > 80) {
+				robot.state = 'idle';
+			}
+			break;
+	}
+}</div>
+
+<h3>Coordinated Sequences</h3>
+Plan multi-step actions with timing:
+<div class="code">function init(robot) {
+	robot.phase = 0;
+	robot.timer = 0;
+}
+
+function loop(robot) {
+	robot.timer = robot.timer + 1;
+	
+	if (robot.phase === 0) {
+		// Move forward
+		robot.action = {type: 'move', amount: 40};
+		if (robot.timer > 10) {
+			robot.phase = 1;
+			robot.timer = 0;
+		}
+	} else if (robot.phase === 1) {
+		// Jump
+		robot.action = {type: 'jump', amount: 10};
+		if (robot.timer > 5) {
+			robot.phase = 0;
+			robot.timer = 0;
+		}
+	}
+}</div>
+
+<br><br>
+<h2>Your Challenge</h2>
+This level combines everything: batteries to manage energy, turrets to avoid, and a sequence of actions to execute in coordination. Build a proper state machine!
+<br><br>
+
+<br><br>
+<a id="showSolution" class="show-solution">Show Solution</a>
+<br><br>
+<div id="solution">
+<div class="code">function init(robot) {
+	robot.state = 'approach';
+	robot.timer = 0;
+	robot.nearTurret = false;
+}
+
+function loop(robot) {
+	var info = robot.info();
+	robot.timer = robot.timer + 1;
+	
+	// Detect turret proximity
+	robot.nearTurret = (info.x > 400 && info.x < 600) ||
+					   (info.x > 800 && info.x < 1000);
+	
+	switch (robot.state) {
+		case 'approach':
+			if (robot.nearTurret) {
+				robot.state = 'dodge';
+				robot.timer = 0;
+			} else {
+				robot.action = {type: 'move', amount: 40};
+			}
+			break;
+			
+		case 'dodge':
+			// Alternate between jumping and shooting
+			if (robot.timer % 2 === 0) {
+				robot.action = {type: 'jump', amount: 10};
+				robot.action = {type: 'shoot'};
+			} else {
+				robot.action = {type: 'move', amount: 40};
+			}
+			if (robot.timer > 20) {
+				robot.state = 'approach';
+			}
+			break;
+	}
+	
+	// Emergency jump if low energy
+	if (info.energy < 20) {
+		robot.action = {type: 'jump', amount: 10};
+	}
+}</div>
+</div>
 `,
 
 
